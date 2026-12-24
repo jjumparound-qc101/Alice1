@@ -56,7 +56,8 @@ def main():
     for name, box in (("cloud_a", (20, 250, 930, 660)), ("cloud_b", (990, 420, 1515, 640))):
         with tempfile.TemporaryDirectory() as d:
             Image.open("source/ai/clouds_two.png").convert("RGB").crop(box).save(f"{d}/c.png")
-            subprocess.run([sys.executable, "engine/tools/whitecut.py", f"{d}/c.png", f"public/art/ai/{name}.png"], check=True, stdout=subprocess.DEVNULL)
+            # seal 3: cloud_b's outline has gaps a 2 px seal misses, so its inside went see-through (2026-12-24)
+            subprocess.run([sys.executable, "engine/tools/whitecut.py", f"{d}/c.png", f"public/art/ai/{name}.png", "--seal", "3"], check=True, stdout=subprocess.DEVNULL)
         Image.open(f"public/art/ai/{name}.png").save(f"public/art/ai/{name}.webp", quality=90, method=6)
         os.remove(f"public/art/ai/{name}.png")
         print(f"public/art/ai/{name}.webp")
