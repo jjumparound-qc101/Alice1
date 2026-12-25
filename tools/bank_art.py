@@ -53,15 +53,21 @@ def main():
     sky = wrap(sky, 1, 80)
     Image.fromarray((sky[..., None] / 255 * PAPER).astype(np.uint8), "RGB").save("public/art/ai/sky.webp", quality=88, method=6)
     print("public/art/ai/sky.webp")
-    for name, box in (("cloud_a", (20, 250, 930, 660)), ("cloud_b", (990, 420, 1515, 640))):
+    # Seals: cloud_b's outline has gaps a 2 px seal misses, so its inside went see-through: 3 px (2026-12-24).
+    # cloud_a keeps 2 px, which leaves the sky in the V tips where its billows meet, except the hook its lower left
+    # lobe's outline curls into (x 183-200, y 337-353), which only a 3 px seal keeps (2026-12-25).
+    for name, box, seal, mend in (("cloud_a", (20, 250, 930, 660), "2", (183, 337, 201, 354)),
+                                  ("cloud_b", (990, 420, 1515, 640), "3", None)):
         with tempfile.TemporaryDirectory() as d:
             Image.open("source/ai/clouds_two.png").convert("RGB").crop(box).save(f"{d}/c.png")
-            # seal 3: cloud_b's outline has gaps a 2 px seal misses, so its inside went see-through (2026-12-24)
-            subprocess.run([sys.executable, "engine/tools/whitecut.py", f"{d}/c.png", f"public/art/ai/{name}.png", "--seal", "3"], check=True, stdout=subprocess.DEVNULL)
-        Image.open(f"public/art/ai/{name}.png").save(f"public/art/ai/{name}.webp", quality=90, method=6)
-        os.remove(f"public/art/ai/{name}.png")
+            subprocess.run([sys.executable, "engine/tools/whitecut.py", f"{d}/c.png", f"{d}/o.png", "--seal", seal], check=True, stdout=subprocess.DEVNULL)
+            out = np.array(Image.open(f"{d}/o.png").convert("RGBA"))
+            if mend:
+                subprocess.run([sys.executable, "engine/tools/whitecut.py", f"{d}/c.png", f"{d}/m.png", "--seal", "3"], check=True, stdout=subprocess.DEVNULL)
+                x0, y0, x1, y1 = mend
+                out[y0:y1, x0:x1] = np.asarray(Image.open(f"{d}/m.png").convert("RGBA"))[y0:y1, x0:x1]
+        Image.fromarray(out, "RGBA").save(f"public/art/ai/{name}.webp", quality=90, method=6)
         print(f"public/art/ai/{name}.webp")
-
 
 if __name__ == "__main__":
     main()
