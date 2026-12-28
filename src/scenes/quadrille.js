@@ -20,9 +20,9 @@ export const quadrille = {
     { title: 'A Lobster Quadrille', t: cue.at('quadrille', 1) - 8 },
     { title: 'Will you walk a little faster?', t: cue.at('solemnly', 1) - 2 },
     { title: 'Whitings, boots and shoes', t: cue.at('whiting', 3) - 3 },
-    { title: "'Tis the voice of the Lobster", t: cue.at('stand') - 3 },
+    { title: "’Tis the voice of the Lobster", t: cue.at('stand') - 3 },
     { title: 'Beautiful Soup', t: cue.at('soup', 1) - 6 },
-    { title: "The trial's beginning!", t: cue.at('chorus') - 1 },
+    { title: 'The trial’s beginning!', t: cue.at('chorus') - 1 },
   ],
   build({ group, ai, cue }) {
     const at = cue.at;

@@ -27,7 +27,7 @@ const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; 
 // --- 1. The court --------------------------------------------------------------------------
 export const evidence = {
   id: 'evidence',
-  title: "Alice's evidence",
+  title: 'Alice’s evidence',
   start: () => 0,
   parts: (cue) => [
     { title: 'Rule Forty-two', t: cue.at('silence', 1) - 2 },
@@ -244,7 +244,7 @@ export const waking = {
   id: 'waking',
   title: 'The bank',
   start: (cue) => cue.at('bank') - 1,
-  parts: (cue) => [{ title: "The sister's dream", t: cue.at('dream', 4) - 3 }],
+  parts: (cue) => [{ title: 'The sister’s dream', t: cue.at('dream', 4) - 3 }],
   build({ group, ai, cue }) {
     const at = cue.at;
     const start = waking.start(cue);

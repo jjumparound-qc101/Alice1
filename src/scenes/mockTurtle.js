@@ -29,7 +29,7 @@ export const duchessWalk = {
   title: 'The Duchess and her morals',
   start: () => 0,
   parts: (cue) => [
-    { title: "'Tis love that makes the world go round", t: cue.at('moral', 3) - 6 },
+    { title: "’Tis love that makes the world go round", t: cue.at('moral', 3) - 6 },
     { title: 'Flamingoes and mustard', t: cue.at('flamingo') - 10 },
     { title: 'Frowning like a thunderstorm', t: cue.at('tremble') - 4 },
     { title: 'All in custody', t: cue.at('quarrelling') - 3 },
