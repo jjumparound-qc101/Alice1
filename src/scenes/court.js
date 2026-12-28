@@ -32,7 +32,7 @@ export const trial = {
     { title: 'Alice grows', t: cue.at('larger') - 6 },
     { title: 'The guinea-pigs', t: cue.at('guinea-pigs', 1) - 3 },
     { title: 'The cook', t: cue.at('witness', 5) - 1 },
-    { title: '"Alice!"', t: cue.at('list', 3) - 3 },
+    { title: '“Alice!”', t: cue.at('list', 3) - 3 },
   ],
   build({ group, ai, cue }) {
     const at = cue.at;
